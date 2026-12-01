@@ -1,0 +1,64 @@
+{
+  "request": {
+    "width": 5,
+    "fields": [
+      {
+        "name": "code",
+        "offset": 0,
+        "length": 1,
+        "required": true
+      },
+      {
+        "name": "memo",
+        "offset": 1,
+        "length": 4,
+        "required": false
+      }
+    ],
+    "records": [
+      "A🙂",
+      "🙂A",
+      "A",
+      "     "
+    ]
+  },
+  "result": {
+    "valid_records": 1,
+    "invalid_records": [
+      {
+        "record": 2,
+        "bytes": 5,
+        "issues": [
+          {
+            "field": "code",
+            "reason": "split_utf8"
+          },
+          {
+            "field": "memo",
+            "reason": "split_utf8"
+          }
+        ]
+      },
+      {
+        "record": 3,
+        "bytes": 1,
+        "issues": [
+          {
+            "field": null,
+            "reason": "wrong_width"
+          }
+        ]
+      },
+      {
+        "record": 4,
+        "bytes": 5,
+        "issues": [
+          {
+            "field": "code",
+            "reason": "required_blank"
+          }
+        ]
+      }
+    ]
+  }
+}
